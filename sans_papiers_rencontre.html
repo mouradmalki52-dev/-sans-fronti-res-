@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d49">
+<title>Sans Papiers Rencontre</title>
+<style>
+:root{--navy:#172d49;--rose:#b65b79;--cream:#fffaf7;--ink:#243247;--muted:#667085;--line:#e8ebf0}
+*{box-sizing:border-box}body{margin:0;background:#f1f3f7;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:480px;min-height:100vh;margin:auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 30px #172d4915}
+header{background:var(--navy);color:#fff;padding:18px 20px;position:sticky;top:0;z-index:3}
+.brand{font-weight:850;font-size:21px}.tag{font-size:10px;letter-spacing:1.2px;opacity:.82;margin-top:5px}
+main{padding:18px 18px 90px;flex:1}.screen{display:none}.screen.active{display:block}
+h1{font-size:27px;margin:8px 0 12px}h2{font-size:21px;margin:8px 0}p{line-height:1.5}
+.hero{background:linear-gradient(145deg,#fff1f4,#f6f7fb);border-radius:22px;padding:30px 20px;text-align:center;margin:10px 0 20px}
+.heart{font-size:58px}.tagline{color:var(--rose);font-weight:750}
+button,.btn{border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:750;cursor:pointer;background:var(--rose);color:white;width:100%;margin:7px 0}
+button.secondary{background:#edf0f5;color:var(--navy)}button.light{background:#fff;color:var(--rose);border:1px solid #e6c6d1}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-top:1px solid var(--line);padding:7px 4px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;z-index:4}
+nav button{background:#fff;color:#687386;font-size:11px;padding:9px 2px;margin:0;border-radius:10px}
+nav button.active{color:var(--rose);background:#fff1f4}
+input,textarea,select{width:100%;border:1px solid #d8dee8;border-radius:12px;padding:13px;font:inherit;margin:6px 0 14px;background:white}
+label{font-weight:700;font-size:14px;display:block}.small{font-size:12px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.profile-pic{height:210px;border-radius:16px;background:linear-gradient(135deg,#d9e1eb,#f5dce5);display:flex;align-items:center;justify-content:center;font-size:76px;margin:12px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#f4edf1;color:#74364d;padding:7px 11px;border-radius:30px;font-size:12px}
+.notice{background:#fff7e9;border:1px solid #f1dfbd;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}.muted{color:var(--muted);font-size:14px}
+.hidden{display:none!important}.status{display:inline-block;background:#fcebf0;color:#873d58;border-radius:30px;padding:7px 10px;font-size:12px;font-weight:700}
+.msg{padding:10px 12px;border-radius:14px;background:#f3f5f8;margin:8px 0;max-width:88%}.msg.mine{background:#fff1f4;margin-left:auto}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand">❤️ Sans Papiers Rencontre</div><div class="tag">SINCÉRITÉ · RESPECT · RENCONTRES</div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="heart">❤️</div><h1>Bienvenue</h1><div class="tagline">Parce que l'amour n'a pas de papiers.</div><p>Des rencontres sincères, dans le respect et la confidentialité.</p></div>
+ <button onclick="go('signup')">CRÉER MON PROFIL</button><button class="secondary" onclick="go('profile')">ACCÉDER À MON PROFIL</button>
+ <p class="small">Service destiné aux personnes majeures (18 ans et plus). Ceci est une démonstration locale : aucun compte n'est envoyé sur Internet.</p>
+ <div class="notice">Votre sécurité d'abord : ne partagez jamais de document officiel, de numéro de dossier, de mot de passe ou d'adresse précise.</div>
+</section>
+<section id="signup" class="screen">
+ <h1>Créer mon profil</h1><label>Prénom ou pseudonyme</label><input id="nickname" maxlength="30" placeholder="Comment vous appeler ?">
+ <label>Âge</label><input id="age" type="number" min="18" max="120" placeholder="Votre âge">
+ <label>Ville (facultatif)</label><input id="city" maxlength="50" placeholder="Ex. Paris">
+ <label>Quelques mots sur moi</label><textarea id="about" rows="3" maxlength="400" placeholder="Je souhaite faire une belle rencontre..."></textarea>
+ <label>Ce que je recherche</label><select id="looking"><option>Une relation sérieuse</option><option>Faire connaissance</option><option>Une amitié</option></select>
+ <label><input id="adult" type="checkbox" style="width:auto"> Je confirme avoir 18 ans ou plus.</label>
+ <button onclick="saveProfile()">ENREGISTRER MON PROFIL</button>
+ <p class="small">N'indiquez aucune information administrative sensible. Votre profil reste sur cet appareil dans cette version de démonstration.</p>
+</section>
+<section id="profile" class="screen">
+ <h1>Mon profil</h1><div class="profile-pic">📷</div>
+ <div class="card"><h2 id="myname">Votre profil</h2><p id="mydetails" class="muted">Ajoutez vos informations pour commencer.</p><p id="mybio">Votre présentation apparaîtra ici.</p><span class="status" id="mylooking">Profil à compléter</span></div>
+ <button onclick="go('signup')">MODIFIER MON PROFIL</button><button class="secondary" onclick="clearProfile()">EFFACER MES DONNÉES DE CET APPAREIL</button>
+</section>
+<section id="discover" class="screen">
+ <h1>Faire des rencontres</h1><p class="muted">Profils fictifs pour essayer l'application. Ils ne représentent pas de vrais membres.</p>
+ <div class="card"><div class="profile-pic" id="personpic">🙂</div><h2 id="personname">Karim, 34 ans</h2><p id="personcity" class="muted">Paris</p><p id="personbio">Je recherche une relation sérieuse et sincère.</p><div class="chips"><span class="chip">Musique</span><span class="chip">Cuisine</span></div>
+ <div class="row"><button class="secondary" onclick="nextPerson()">PASSER</button><button onclick="likePerson()">❤️ AIMER</button></div><button class="light" onclick="reportPerson()">SIGNALER CE PROFIL</button></div>
+ <p class="small" id="likeinfo">Les profils affichés sont des exemples de démonstration.</p>
+</section>
+<section id="messages" class="screen">
+ <h1>Messages</h1><div class="notice">Messagerie de démonstration : les messages restent uniquement sur cet appareil. Aucun message n'est transmis à un autre utilisateur.</div>
+ <div id="chatlist" class="card"><p class="muted">Aucun message pour le moment.</p></div>
+ <label>Votre message</label><textarea id="msg" rows="2" maxlength="500" placeholder="Écrire un message..."></textarea><button onclick="sendMessage()">ENVOYER</button>
+</section>
+<section id="account" class="screen">
+ <h1>Mon compte</h1><button class="secondary" onclick="go('profile')">MODIFIER MON PROFIL</button><button class="secondary" onclick="hideProfile()">MASQUER MON PROFIL</button>
+ <div class="notice"><b>Conseils de sécurité</b><br>• Gardez vos informations personnelles privées.<br>• Ne versez jamais d'argent à une personne rencontrée en ligne.<br>• Bloquez et signalez tout comportement menaçant ou frauduleux.</div>
+ <p class="small">Confidentialité · Aide · Conditions d'utilisation</p>
+</section>
+</main>
+<nav>
+<button data-page="home" class="active" onclick="go('home')">⌂<br>Accueil</button>
+<button data-page="profile" onclick="go('profile')">☺<br>Profil</button>
+<button data-page="discover" onclick="go('discover')">♥<br>Rencontres</button>
+<button data-page="messages" onclick="go('messages')">✉<br>Messages</button>
+<button data-page="account" onclick="go('account')">⚙<br>Compte</button>
+</nav></div>
+<script>
+const people=[
+{name:'Karim, 34 ans',city:'Paris',bio:'Je recherche une relation sérieuse et sincère.',pic:'🙂'},
+{name:'Amine, 29 ans',city:'Lyon',bio:'J’aime les sorties, la cuisine et les rencontres sincères.',pic:'😊'},
+{name:'Samir, 37 ans',city:'Lille',bio:'Je souhaite construire une belle histoire.',pic:'😄'}
+];
+let pi=0,likes=[],messages=[];
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='discover')renderPerson();if(id==='profile')renderProfile();if(id==='messages')renderMessages();}
+function saveProfile(){const age=Number(document.getElementById('age').value),name=document.getElementById('nickname').value.trim();if(!document.getElementById('adult').checked||age<18){alert('Cette application est réservée aux personnes de 18 ans et plus.');return}if(!name){alert('Choisissez un prénom ou un pseudonyme.');return}const p={name,age,city:document.getElementById('city').value.trim(),about:document.getElementById('about').value.trim(),looking:document.getElementById('looking').value};localStorage.setItem('spr_profile',JSON.stringify(p));alert('Profil enregistré sur cet appareil.');go('profile')}
+function renderProfile(){const p=JSON.parse(localStorage.getItem('spr_profile')||'null');if(!p)return;document.getElementById('myname').textContent=p.name+', '+p.age+' ans';document.getElementById('mydetails').textContent=p.city||'Ville non renseignée';document.getElementById('mybio').textContent=p.about||'Aucune présentation pour le moment.';document.getElementById('mylooking').textContent=p.looking}
+function clearProfile(){if(confirm('Effacer le profil enregistré sur cet appareil ?')){localStorage.removeItem('spr_profile');go('home')}}
+function renderPerson(){const p=people[pi%people.length];document.getElementById('personname').textContent=p.name;document.getElementById('personcity').textContent=p.city;document.getElementById('personbio').textContent=p.bio;document.getElementById('personpic').textContent=p.pic}
+function nextPerson(){pi++;renderPerson()}
+function likePerson(){likes.push(people[pi%people.length].name);document.getElementById('likeinfo').textContent='Vous avez aimé : '+likes.join(', ')+'. Démonstration uniquement.';nextPerson()}
+function reportPerson(){alert('Merci. Dans la version en ligne, ce signalement sera transmis à une équipe de modération. Ici, aucun serveur n’est connecté.')}
+function sendMessage(){const v=document.getElementById('msg').value.trim();if(!v)return;messages.push(v);document.getElementById('msg').value='';renderMessages()}
+function renderMessages(){const el=document.getElementById('chatlist');el.innerHTML=messages.length?messages.map(m=>'<div class="msg mine"></div>').join(''):'<p class="muted">Aucun message pour le moment.</p>';[...el.querySelectorAll('.msg')].forEach((node,i)=>node.textContent=messages[i])}
+function hideProfile(){alert('Dans cette démonstration, aucun profil n’est publié en ligne. La fonction de masquage sera activée avec le serveur.')}
+</script></body></html>
